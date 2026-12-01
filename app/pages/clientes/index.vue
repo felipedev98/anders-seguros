@@ -6,12 +6,24 @@ useHead({ title: 'Clientes · Anders Seguros' })
 
 const { busqueda, pagina, porPagina, total, clientesPaginados } = useClientes()
 
+const { polizasDeCliente } = usePolizas()
+
+const clienteSeleccionado = ref<ClienteConEstado | null>(null)
+const fichaAbierta = ref(false)
+
+const polizasSeleccionadas = computed(() =>
+  clienteSeleccionado.value
+    ? polizasDeCliente(clienteSeleccionado.value.id)
+    : [],
+)
+
 function abrirNuevoCliente() {
   // TODO: abrir ClienteFormModal
 }
 
-function verCliente(_cliente: ClienteConEstado) {
-  // TODO: abrir ficha del cliente
+function verCliente(cliente: ClienteConEstado) {
+  clienteSeleccionado.value = cliente
+  fichaAbierta.value = true
 }
 </script>
 
@@ -42,4 +54,7 @@ function verCliente(_cliente: ClienteConEstado) {
       <UiPagination v-model:pagina="pagina" v-model:por-pagina="porPagina" :total="total" />
     </div>
   </div>
+
+  <ClientesFichaModal v-if="clienteSeleccionado" v-model:abierto="fichaAbierta" :cliente="clienteSeleccionado"
+    :polizas="polizasSeleccionadas" />
 </template>
