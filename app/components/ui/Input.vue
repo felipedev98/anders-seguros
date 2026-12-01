@@ -32,7 +32,7 @@ const atributosInput = computed(() => {
       v-bind="atributosInput"
       :type="type"
       :placeholder="placeholder"
-      class="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pr-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+      class="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pr-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 aria-invalid:border-red-500 aria-invalid:focus:border-red-500 aria-invalid:focus:ring-red-500/20"
       :class="$slots.icono ? 'pl-9' : 'pl-3'"
     >
   </div>
