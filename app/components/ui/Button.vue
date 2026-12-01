@@ -1,7 +1,7 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    variant?: 'primary' | 'ghost'
+    variant?: 'primary' | 'ghost' | 'secondary'
     type?: 'button' | 'submit' | 'reset'
   }>(),
   { variant: 'primary', type: 'button' },
@@ -9,6 +9,7 @@ withDefaults(
 
 const variantes = {
   primary: 'bg-blue-600 text-white hover:bg-blue-700',
+  secondary: 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900',
   ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
 }
 </script>
