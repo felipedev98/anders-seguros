@@ -15,5 +15,9 @@ export function usePolizas() {
     }),
   )
 
-  return { polizas }
+  function polizasDeCliente(clienteId: string) {
+    return polizas.value.filter((poliza) => poliza.cliente_id === clienteId)
+  }
+
+  return { polizas, polizasDeCliente }
 }
