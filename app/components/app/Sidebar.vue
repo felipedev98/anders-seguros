@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileText, Settings, ShieldCheck, SquareArrowOutUpRight, Users } from '@lucide/vue'
+import { FileText, ShieldCheck, SquareArrowOutUpRight, Users } from '@lucide/vue'
 
 const { companias } = useCompanias()
 
@@ -31,10 +31,6 @@ const navegacion = [
       <ul class="mt-auto space-y-1 pt-6" aria-label="Portales de pago">
         <li v-for="compania in companias" :key="compania.id">
           <AppSidebarItem :texto="compania.nombre" :to="compania.url_portal" :icono="SquareArrowOutUpRight" externo />
-        </li>
-        <li>
-          <!-- TODO: página de configuración -->
-          <AppSidebarItem texto="Configuración" :icono="Settings" />
         </li>
       </ul>
     </nav>

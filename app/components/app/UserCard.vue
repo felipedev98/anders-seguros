@@ -19,11 +19,11 @@ const usuario = {
       <p class="truncate text-sm font-semibold text-white">{{ usuario.nombre }}</p>
       <p class="truncate text-xs text-slate-400">{{ usuario.rol }}</p>
     </div>
-    <!-- TODO: abrir ajustes de la cuenta -->
-    <button type="button"
+
+    <NuxtLink to="/configuracion"
       class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-700"
-      aria-label="Ajustes de la cuenta">
+      aria-label="Configuración">
       <Settings class="size-5" />
-    </button>
+    </NuxtLink>
   </div>
 </template>
