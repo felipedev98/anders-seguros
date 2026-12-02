@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { Plus, Search } from '@lucide/vue'
-import type { ClienteConEstado } from '~/types'
+import { CircleCheck, Plus, Search } from '@lucide/vue'
+import type { ClienteConEstado, NuevoCliente } from '~/types'
 
 useHead({ title: 'Clientes · Anders Seguros' })
 
-const { busqueda, pagina, porPagina, total, clientesPaginados } = useClientes()
+const { busqueda, pagina, porPagina, total, clientesPaginados, existeRut, agregarCliente } = useClientes()
+
+const formularioAbierto = ref(false)
+const aviso = ref('')
+let temporizador: ReturnType<typeof setTimeout> | undefined
 
 const { polizasDeCliente } = usePolizas()
 
@@ -18,7 +22,20 @@ const polizasSeleccionadas = computed(() =>
 )
 
 function abrirNuevoCliente() {
-  // TODO: abrir ClienteFormModal
+  formularioAbierto.value = true
+}
+// TODO: abrir ClienteFormModal
+
+function guardarCliente(datos: NuevoCliente) {
+  const cliente = agregarCliente(datos)
+  busqueda.value = ''
+  pagina.value = 1
+  aviso.value = `${cliente.nombres} ${cliente.apellidos} se agregó correctamente.`
+
+  clearTimeout(temporizador)
+  temporizador = setTimeout(() => {
+    aviso.value = ''
+  }, 5000)
 }
 
 function verCliente(cliente: ClienteConEstado) {
@@ -46,6 +63,13 @@ function verCliente(cliente: ClienteConEstado) {
   </AppPageHeader>
 
   <div class="px-10 py-10">
+    <div role="status">
+      <p v-if="aviso"
+        class="mb-6 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-700">
+        <CircleCheck class="size-5" />
+        {{ aviso }}
+      </p>
+    </div>
     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
       <ClientesTabla :clientes="clientesPaginados" :busqueda="busqueda" @seleccionar="verCliente" />
     </div>
@@ -57,4 +81,6 @@ function verCliente(cliente: ClienteConEstado) {
 
   <ClientesFichaModal v-if="clienteSeleccionado" v-model:abierto="fichaAbierta" :cliente="clienteSeleccionado"
     :polizas="polizasSeleccionadas" />
+
+  <ClientesFormModal v-model:abierto="formularioAbierto" :existe-rut="existeRut" @guardar="guardarCliente" />
 </template>

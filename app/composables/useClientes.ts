@@ -1,5 +1,5 @@
 import { clientes as clientesMock, polizas as polizasMock } from '~/data/mock'
-import type { ClienteConEstado, EstadoPoliza } from '~/types'
+import type { Cliente, ClienteConEstado, EstadoPoliza, NuevoCliente } from '~/types'
 
 // Mientras más alto, más crítico.
 const prioridadEstado: Record<EstadoPoliza, number> = {
@@ -22,8 +22,13 @@ export function useClientes() {
   const porPagina = useState('clientes-por-pagina', () => 10)
 
   // TODO Supabase: reemplazar el mock por la consulta real (clientes + estado de sus pólizas).
+
+  const datos = useState<Cliente[]>('clientes-datos', () =>
+    clientesMock.map((cliente) => ({ ...cliente })),
+  )
+
   const clientes = computed<ClienteConEstado[]>(() =>
-    clientesMock.map((cliente) => ({
+    datos.value.map((cliente) => ({
       ...cliente,
       nombre_completo: `${cliente.nombres} ${cliente.apellidos}`,
       estado_poliza: estadoMasCritico(
@@ -60,5 +65,32 @@ export function useClientes() {
     pagina.value = 1
   })
 
-  return { clientes, busqueda, pagina, porPagina, total, clientesPaginados }
+  function existeRut(rut: string) {
+    return datos.value.some((cliente) => limpiarRut(cliente.rut) === limpiarRut(rut))
+  }
+
+  function agregarCliente(nuevo: NuevoCliente): Cliente {
+    // TODO Supabase: insertar en la tabla `clientes` y usar el registro que devuelve.
+    const ahora = new Date().toISOString()
+    const cliente: Cliente = {
+      id: crypto.randomUUID(),
+      ...nuevo,
+      created_at: ahora,
+      updated_at: ahora,
+    }
+    datos.value.unshift(cliente)
+    return cliente
+  }
+
+  return {
+    clientes,
+    busqueda,
+    pagina,
+    porPagina,
+    total,
+    clientesPaginados,
+    existeRut,
+    agregarCliente,
+  }
+
 }

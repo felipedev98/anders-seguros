@@ -44,6 +44,11 @@ export interface Cuota {
 
 // Tipos derivados para las vistas (no son tablas)
 
+export type NuevoCliente = Pick<
+  Cliente,
+  'rut' | 'nombres' | 'apellidos' | 'telefono' | 'email'
+>
+
 export interface ClienteConEstado extends Cliente {
   nombre_completo: string
   estado_poliza: EstadoPoliza | null // null si el cliente no tiene pólizas
