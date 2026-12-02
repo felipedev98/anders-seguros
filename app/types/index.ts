@@ -56,5 +56,6 @@ export interface ClienteConEstado extends Cliente {
 
 export interface PolizaDetalle extends Poliza {
   cliente_nombre: string
+  cliente_rut: string
   compania_nombre: string
 }
