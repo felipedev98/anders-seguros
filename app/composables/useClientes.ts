@@ -1,4 +1,4 @@
-import { clientes as clientesMock, polizas as polizasMock } from '~/data/mock'
+import { polizas as polizasMock } from '~/data/mock'
 import type { Cliente, ClienteConEstado, EstadoPoliza, NuevoCliente } from '~/types'
 
 // Mientras más alto, más crítico.
@@ -21,11 +21,29 @@ export function useClientes() {
   const pagina = useState('clientes-pagina', () => 1)
   const porPagina = useState('clientes-por-pagina', () => 10)
 
-  // TODO Supabase: reemplazar el mock por la consulta real (clientes + estado de sus pólizas).
+  const supabase = useSupabase()
 
-  const datos = useState<Cliente[]>('clientes-datos', () =>
-    clientesMock.map((cliente) => ({ ...cliente })),
-  )
+  const cargando = useState('clientes-cargando', () => false)
+  const errorCarga = useState('clientes-error', () => '')
+  const datos = useState<Cliente[]>('clientes-datos', () => [])
+
+  async function cargar() {
+    cargando.value = true
+    errorCarga.value = ''
+
+    const { data, error } = await supabase
+      .from('clientes')
+      .select('*')
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      console.error('Error al cargar clientes:', error)
+      errorCarga.value = 'No se pudo conectar con la base de datos. Intenta nuevamente.'
+    } else {
+      datos.value = data
+    }
+    cargando.value = false
+  }
 
   const clientes = computed<ClienteConEstado[]>(() =>
     datos.value.map((cliente) => ({
@@ -69,21 +87,23 @@ export function useClientes() {
     return datos.value.some((cliente) => limpiarRut(cliente.rut) === limpiarRut(rut))
   }
 
-  function agregarCliente(nuevo: NuevoCliente): Cliente {
-    // TODO Supabase: insertar en la tabla `clientes` y usar el registro que devuelve.
-    const ahora = new Date().toISOString()
-    const cliente: Cliente = {
-      id: crypto.randomUUID(),
-      ...nuevo,
-      created_at: ahora,
-      updated_at: ahora,
-    }
-    datos.value.unshift(cliente)
-    return cliente
+  async function agregarCliente(nuevo: NuevoCliente): Promise<Cliente> {
+    const { data, error } = await supabase
+      .from('clientes')
+      .insert(nuevo)
+      .select()
+      .single()
+
+    if (error) throw error
+    datos.value.unshift(data)
+    return data
   }
 
   return {
     clientes,
+    cargando,
+    errorCarga,
+    cargar,
     busqueda,
     pagina,
     porPagina,

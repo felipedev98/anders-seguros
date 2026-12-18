@@ -15,4 +15,11 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'es' },
     },
   },
+  ssr: false,
+  runtimeConfig: {
+    public: {
+      supabaseUrl: '',
+      supabaseKey: '',
+    },
+  },
 })
