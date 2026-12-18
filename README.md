@@ -94,3 +94,5 @@ Cuando el pull request se aprueba y se integra, volver al paso 1 para la siguien
 
 - Por ahora los datos son de prueba y están en `app/data/mock.ts`. Las páginas los obtienen a través de los composables de `app/composables/`, que más adelante se conectarán a Supabase.
 - El login todavía no valida usuarios: cualquier correo y contraseña permiten entrar.
+
+Sitio publicado: https://anders-seguros.vercel.app
