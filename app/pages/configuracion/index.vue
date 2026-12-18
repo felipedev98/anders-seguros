@@ -1,24 +1,11 @@
 <script setup lang="ts">
-// ARCHIVO NUEVO: créalo en app/pages/configuracion/index.vue (queda en /configuracion).
 useHead({ title: 'Configuración · Anders Seguros' })
 
-// PASO 14: trae companias y actualizarPortal desde useCompanias().
 const { companias, actualizarPortal } = useCompanias()
 </script>
 
 <template>
-  <!-- PASO 13: AppPageHeader con el título "Configuración". -->
-
   <AppPageHeader titulo="Configuración" />
-
-  <!--
-    PASO 14: una tarjeta <section> (borde, fondo blanco, bordes redondeados, max-w-4xl) con:
-    - un header con el título <h2> "Portales de pago" y la explicación
-      "Accesos directos que aparecen en el menú lateral. Si una compañía cambia la dirección
-      de su portal, actualízala aquí."
-    - una lista <ul> con un <li> por compañía, que muestra ConfiguracionPortalFila
-      y, en @guardar, llama a actualizarPortal con el id de la compañía y la dirección recibida
-  -->
 
   <div class="px-10 py-10">
     <section class="max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white">

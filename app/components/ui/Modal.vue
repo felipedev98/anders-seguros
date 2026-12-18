@@ -1,8 +1,3 @@
-<!--
-  PASO 4: CÓDIGO DE APOYO. Copia este archivo tal cual en app/components/ui/Modal.vue.
-  No tienes que escribirlo, pero sí entenderlo: en la revisión en clase te
-  voy a pedir que expliques el watch con flush: 'post' y cómo se cierra al hacer clic fuera.
--->
 <script setup lang="ts">
 import { X } from '@lucide/vue'
 

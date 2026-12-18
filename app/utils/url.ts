@@ -1,4 +1,3 @@
-// PASO 1: CÓDIGO DE APOYO. Archivo nuevo: cópialo tal cual en app/utils/url.ts.
 // new URL() lanza un error si el texto no es una dirección válida; por eso va dentro de try/catch.
 // Además se exige un punto en el dominio, porque new URL() acepta cosas como "https://hola".
 
