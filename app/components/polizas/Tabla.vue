@@ -1,10 +1,6 @@
 <script setup lang="ts">
-// ARCHIVO NUEVO: créalo en app/components/polizas/Tabla.vue.
-// Guía: copia la estructura de app/components/clientes/Tabla.vue (table-fixed, anchos por columna,
-// encabezado slate-50, filas divididas y mensaje cuando no hay resultados).
 import type { PolizaDetalle } from '~/types'
 
-// PASO 14: props polizas (PolizaDetalle[]), colores (objeto id de compañía y clase) y busqueda (opcional).
 defineProps<{
   polizas: PolizaDetalle[]
   colores: Record<string, string>
@@ -13,19 +9,6 @@ defineProps<{
 </script>
 
 <template>
-  <!--
-    PASO 15: tabla con estas columnas, en este orden:
-    - Cliente: UiAvatar con el nombre + el nombre del cliente
-    - N° Póliza
-    - Compañía: punto de color (colores[poliza.compania_id], o bg-slate-400) + nombre de la compañía
-    - Ramo: poliza.tipo (sin cortar el texto, "Accidentes Personales" debe leerse completo)
-    - Vencimiento: formatearFecha
-    - Estado: EstadoBadge
-
-    PASO 16: si no hay pólizas, una fila que ocupe las 6 columnas (colspan="6") con:
-    - «No se encontraron pólizas para "texto"» si hay búsqueda
-    - "No hay pólizas para la compañía seleccionada" si no la hay
-  -->
   <table class="w-full table-fixed text-left text-[15px]">
     <thead class="border-b border-slate-200 bg-slate-50 text-slate-600">
       <tr>

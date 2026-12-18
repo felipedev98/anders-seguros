@@ -1,6 +1,3 @@
-// PASO 10: CÓDIGO DE APOYO. Archivo nuevo: cópialo tal cual en app/utils/compania.ts.
-// Nuxt importa solo las funciones de utils/, así que puedes usar colorCompania en cualquier componente.
-
 // Color del punto que identifica a cada compañía en filtros y tablas.
 const paleta = ['bg-amber-400', 'bg-blue-600', 'bg-red-600', 'bg-violet-500', 'bg-cyan-500']
 

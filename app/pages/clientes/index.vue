@@ -30,7 +30,6 @@ const polizasSeleccionadas = computed(() =>
 function abrirNuevoCliente() {
   formularioAbierto.value = true
 }
-// TODO: abrir ClienteFormModal
 
 async function guardarCliente(datos: NuevoCliente) {
   aviso.value = ''

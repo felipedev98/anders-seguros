@@ -1,24 +1,13 @@
 <script setup lang="ts">
-// ARCHIVO NUEVO: créalo en app/components/clientes/FichaModal.vue.
-// En la página se usa como <ClientesFichaModal> (Nuxt une la carpeta y el nombre del archivo).
 import { SquarePen, User } from '@lucide/vue'
 import type { ClienteConEstado, PolizaDetalle } from '~/types'
-
-// PASO 2: define las props cliente (ClienteConEstado) y polizas (PolizaDetalle[]).
-//         Guárdalas en una constante `props`, porque las vas a usar en el computed del PASO 8.
 
 const props = defineProps<{
   cliente: ClienteConEstado
   polizas: PolizaDetalle[]
 }>()
 
-// PASO 2: define el modelo `abierto` con defineModel<boolean>('abierto', { default: false }).
-
 const abierto = defineModel<boolean>('abierto', { default: false })
-
-// PASO 8: computed que cuente las pólizas cuyo estado NO es 'vencida'.
-
-// PASO 8: computed con el texto: "1 Póliza Activa" si es una, o "N Pólizas Activas" si son varias.
 
 const cantidadActivas = computed(
   () => props.polizas.filter((poliza) => poliza.estado !== 'vencida').length,
@@ -30,53 +19,21 @@ const textoActivas = computed(() =>
     : `${cantidadActivas.value} Pólizas Activas`,
 )
 
-
-// PASO 6: función editar() que por ahora solo tiene el comentario
-//         // TODO: modo edición del cliente (RF-02)
-
 function editar() {
-
+  // TODO: abrir formulario de edición
 }
-
-// PASO 10: función nuevaPoliza() que por ahora solo tiene
-//          // TODO: abrir formulario de nueva póliza
 
 function nuevaPoliza() {
-
+  // TODO: abrir formulario de nueva póliza
 }
-
 </script>
 
 <template>
-  <!--
-    PASO 3: usa UiModal con:
-    - v-model:abierto="abierto"
-    - el nombre completo del cliente como título
-    - subtitulo "Ficha de Cliente Asegurado"
-    - ancho "xl"
-    - el icono User en el slot #icono
-  -->
-
   <UiModal v-model:abierto="abierto" :titulo="`${cliente.nombres} ${cliente.apellidos}`"
     subtitulo="Ficha de Cliente Asegurado" ancho="xl">
     <template #icono>
       <User class="w-6 h-6" />
     </template>
-
-
-    <!--
-    PASO 4: una <section> con el título "Información del cliente" (un <h2>)
-    y una lista de definiciones <dl> en dos columnas, sobre fondo slate-100 y bordes redondeados.
-    Cada dato es un <div> con <dt> (la etiqueta) y <dd> (el valor).
-
-    PASO 5: los tres datos:
-    - RUT, con formatearRut
-    - Email, o "Sin correo registrado" si es null
-    - Teléfono, con formatearTelefono
-
-    PASO 6: bajo el <dl>, un UiButton variant="secondary" de ancho completo,
-    con el icono SquarePen y el texto "Editar Información", que llama a editar().
-  -->
 
     <section>
       <h2 class="mb-2 font-semibold">Información del cliente</h2>
@@ -101,18 +58,6 @@ function nuevaPoliza() {
         Editar Información
       </UiButton>
     </section>
-
-    <!--
-    PASO 7: otra <section> con el título "Pólizas del cliente" (un <h2>)
-    y una lista <ul> con un <li> por póliza (v-for). Cada una muestra:
-    número de póliza, compañía, tipo, "Vence: dd-mm-aaaa" (formatearFecha) y <EstadoBadge>.
-
-    PASO 8: a la derecha del título, el texto de pólizas activas.
-    Muéstralo solo si el cliente tiene pólizas.
-
-    PASO 9: si no hay pólizas, en vez de la lista muestra
-    "Este cliente no tiene pólizas registradas."
-  -->
 
     <section class="mt-6">
       <div class="mb-2 flex items-center justify-between">
@@ -142,12 +87,6 @@ function nuevaPoliza() {
         Este cliente no tiene pólizas registradas.
       </p>
     </section>
-
-    <!--
-    PASO 10: en el slot #acciones del modal:
-    - "Volver", variant="secondary", que cierra el modal (abierto = false)
-    - "Nueva Póliza", primary, que llama a nuevaPoliza()
-  -->
 
     <template #acciones>
       <UiButton variant="secondary" @click="abierto = false">Volver</UiButton>
