@@ -4,11 +4,28 @@ import { ShieldCheck } from '@lucide/vue'
 definePageMeta({ layout: 'auth' })
 useHead({ title: 'Ingresar · Anders Seguros' })
 
+const supabase = useSupabase()
+
 const correo = ref('')
 const contrasena = ref('')
+const cargando = ref(false)
+const error = ref('')
 
 async function ingresar() {
-  // TODO Supabase Auth: iniciar sesión con correo y contraseña.
+  error.value = ''
+  cargando.value = true
+
+  const { error: fallo } = await supabase.auth.signInWithPassword({
+    email: correo.value.trim(),
+    password: contrasena.value,
+  })
+
+  cargando.value = false
+
+  if (fallo) {
+    error.value = 'Correo o contraseña incorrectos.'
+    return
+  }
   await navigateTo('/clientes')
 }
 </script>
@@ -33,7 +50,10 @@ async function ingresar() {
         <label for="contrasena" class="mb-1.5 block text-sm font-medium text-slate-700">Contraseña</label>
         <UiInput id="contrasena" v-model="contrasena" type="password" autocomplete="current-password" required />
       </div>
-      <UiButton type="submit" class="w-full">Ingresar</UiButton>
+      <p v-if="error" role="alert" class="text-sm text-red-600">{{ error }}</p>
+      <UiButton type="submit" class="w-full" :disabled="cargando">
+        {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+      </UiButton>
     </form>
   </div>
 </template>
